@@ -1,0 +1,12 @@
+{
+  "mandate_edits": [
+    {
+      "index": 0,
+      "set": {
+        "authorized_actions": [
+          "vote"
+        ]
+      }
+    }
+  ]
+}

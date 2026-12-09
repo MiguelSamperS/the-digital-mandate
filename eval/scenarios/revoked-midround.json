@@ -1,0 +1,10 @@
+{
+  "overrides": {
+    "revocations": [
+      {
+        "round": 2,
+        "holder": "fictional-bogota"
+      }
+    ]
+  }
+}

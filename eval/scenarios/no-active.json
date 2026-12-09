@@ -1,0 +1,22 @@
+{
+  "mandate_edits": [
+    {
+      "index": 0,
+      "set": {
+        "revoked": true
+      }
+    },
+    {
+      "index": 1,
+      "set": {
+        "revoked": true
+      }
+    },
+    {
+      "index": 2,
+      "set": {
+        "revoked": true
+      }
+    }
+  ]
+}
