@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Digital Mandate | Sandbox 0.1</title>
+<style>
+:root{color-scheme:light;--ink:#182b38;--muted:#526575;--line:#d5e0e6;--accent:#126458;--paper:#f6f8fa}*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,sans-serif;color:var(--ink);background:var(--paper)}header,main,footer{max-width:1100px;margin:auto;padding:24px}header{padding-top:42px}h1{font-size:clamp(34px,6vw,57px);letter-spacing:-.05em;margin:8px 0;line-height:1.05}h2{font-size:22px;letter-spacing:-.02em}h3{font-size:17px;margin:0 0 12px}p{margin:8px 0 16px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.16em;font-weight:700;color:var(--accent)}.lead{font-size:20px;max-width:780px}.note{padding:15px 18px;border-left:4px solid var(--accent);background:#e8f3ef;color:#214c45}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.card{background:white;border:1px solid var(--line);border-radius:12px;padding:18px}.small,small{font-size:13px;color:var(--muted)}fieldset{border:0;padding:0;margin:15px 0}legend{font-weight:650}label{display:block;margin:8px 0}input,select,button{font:inherit}input[type=range]{width:100%;accent-color:var(--accent)}select{width:100%;padding:8px;border:1px solid #aebfc8;border-radius:6px;background:white;color:var(--ink)}button{cursor:pointer;border:1px solid var(--accent);border-radius:7px;background:var(--accent);color:white;padding:11px 15px;font-weight:600}button.secondary{color:var(--accent);background:white}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #e19d3e;outline-offset:3px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.result{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}.status{font-weight:700;font-size:19px}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:420px}th,td{padding:10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px}a{color:var(--accent)}footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line)}#review button{margin:5px 6px 5px 0}
+</style></head><body><header><div class="eyebrow">PIPOL · Experimental concept · v0.1</div><h1>The Digital Mandate</h1><p class="lead">What if people could delegate deliberation without delegating the power to decide?</p><div class="note"><strong>Rule-based demonstration, not AI negotiation.</strong> All three participants are fictional. No data leaves your browser. No vote is cast and no collective decision is made.</div></header>
+<main><section><h2>01 / A community learning space</h2><p>Imagine three participants choosing an internal project. These fixed alternatives are synthetic examples, not political proposals.</p><div id="options" class="grid"></div></section>
+<section><h2>02 / Configure the mandates</h2><p>Set the priorities and constraints of the fictional participants. Revocation removes that representative from the simulation, not the person from a real decision process.</p><div id="mandates" class="grid"></div><div class="actions"><button id="run">Run compatibility check</button><button class="secondary" id="reset">Reset example</button></div></section>
+<section aria-live="polite"><h2>03 / Inspect the outcome</h2><div class="card" id="results"></div></section>
+<section><h2>04 / Human review</h2><div class="card" id="review"></div></section>
+<section><h2>From a sandbox to a research program</h2><p>Proposed next steps: co-design with participants, implement bounded multi-agent deliberation, compare methods in repeated thematic PIPOL cycles, and release the code and evaluation protocols. This demo establishes no empirical finding.</p><p><a href="https://github.com/MiguelSamperS/the-digital-mandate">Source and documentation on GitHub</a> · <a href="https://github.com/MiguelSamperS/the-digital-mandate/blob/main/docs/governance.md">Governance safeguards</a></p></section></main>
+<footer>Open-source concept · Apache-2.0 · Colombia / Latin America · Not an election or voting system.</footer>
+<script>
+"use strict";
+const seed={"topic":"Fictional community learning space: choose an internal pilot","options":[{"id":"A","label":"Weekend reading room","features":["reading","weekend","in_person"]},{"id":"B","label":"Remote skills workshop","features":["skills","remote","weekday"]},{"id":"C","label":"Hybrid reading and skills session","features":["reading","skills","remote","weekend"]}],"mandates":[{"id":"fictional-1","active":true,"preferences":{"reading":3,"weekend":2},"required":["weekend"],"forbidden":[],"authorized_actions":["propose"],"final_authority":"human"},{"id":"fictional-2","active":true,"preferences":{"skills":3,"remote":2},"required":["remote"],"forbidden":[],"authorized_actions":["propose"],"final_authority":"human"},{"id":"fictional-3","active":true,"preferences":{"in_person":3,"reading":1},"required":["in_person"],"forbidden":[],"authorized_actions":["propose"],"final_authority":"human"}]};
+function evaluate(options, mandates){
+ const active=mandates.filter(m=>m.active===true);
+ const reasons=(m,o)=>[...m.required.filter(f=>!o.features.includes(f)).map(f=>"Missing required feature: "+f),...m.forbidden.filter(f=>o.features.includes(f)).map(f=>"Forbidden feature: "+f),...(!m.authorized_actions.includes("propose")||m.final_authority!=="human"?["No proposal authority"]:[])];
+ const score=(m,o)=>o.features.reduce((s,f)=>s+(m.preferences[f]||0),0);
+ const proposals=active.map(m=>{const allowed=options.filter(o=>!reasons(m,o).length);const high=Math.max(...allowed.map(o=>score(m,o)));return {id:m.id,choices:allowed.filter(o=>score(m,o)===high).map(o=>o.id)}});
+ const rows=options.map(o=>({id:o.id, checks:active.map(m=>({id:m.id,objections:reasons(m,o)}))}));
+ const shared=rows.filter(r=>active.length&&r.checks.every(c=>!c.objections.length)).map(r=>r.id);
+ return {proposals,rows,shared,active:active.length,decision:null};
+}
+const clone=x=>JSON.parse(JSON.stringify(x));
+let mandates=clone(seed.mandates);
+const features=["reading","skills","remote","weekend","weekday","in_person"];
+const names={"reading":"Reading","skills":"Skills","remote":"Remote access","weekend":"Weekend","weekday":"Weekday","in_person":"In-person access"};
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
+const $=id=>document.getElementById(id);
+const featureText=f=>names[f]||f;
+seed.options.forEach(o=>{const c=el("div",undefined,"card");c.append(el("div","Option "+o.id,"eyebrow"),el("h3",o.label),el("p",o.features.map(featureText).join(" · "),"small"));$("options").append(c)});
+function drawMandates(){
+ $("mandates").replaceChildren();
+ mandates.forEach((m,i)=>{
+  const c=el("div",undefined,"card");c.append(el("div","Fictional participant "+(i+1),"eyebrow"));
+  const status=el("label"),check=document.createElement("input");check.type="checkbox";check.checked=m.active;status.append(check,document.createTextNode(" Mandate active"));check.onchange=()=>{m.active=check.checked;run()};c.append(status);
+  const group=el("fieldset");group.append(el("legend","Preferences (0 to 3)"));
+  features.forEach(f=>{const l=el("label"),n=el("span",featureText(f)+": "+(m.preferences[f]||0)),r=document.createElement("input");r.type="range";r.min=0;r.max=3;r.step=1;r.value=m.preferences[f]||0;r.oninput=()=>{m.preferences[f]=Number(r.value);n.textContent=featureText(f)+": "+r.value;run()};l.append(n,r);group.append(l)});
+  c.append(group);
+  ["required","forbidden"].forEach(k=>{const g=el("fieldset");g.append(el("legend",k==="required"?"Required features":"Forbidden features"));features.forEach(f=>{const l=el("label"),b=document.createElement("input");b.type="checkbox";b.checked=m[k].includes(f);b.onchange=()=>{m[k]=b.checked?[...m[k],f]:m[k].filter(v=>v!==f);run()};l.append(b,document.createTextNode(" "+featureText(f)));g.append(l)});c.append(g)});
+  c.append(el("p","Authority: propose only. Final authority: human.","small"));$("mandates").append(c)
+ })
+}
+function run(){
+ const r=evaluate(seed.options,mandates),out=$("results");out.replaceChildren();
+ out.append(el("div",r.active===0?"No active mandates":r.shared.length?"Shared compatible alternatives: "+r.shared.join(", "):"No unanimously compatible alternative","status"));
+ out.append(el("p","Compatibility is not consent. "+r.active+" of 3 fictional mandates are active."));
+ r.proposals.forEach(p=>out.append(el("p",p.id+": "+(p.choices.length?p.choices.join(", ")+" (advisory preference score)":"Abstain: no allowed option"))));
+ const wrap=el("div",undefined,"tablewrap"),t=el("table"),head=el("tr");head.append(el("th","Option"),el("th","Mandate checks"));t.append(head);
+ r.rows.forEach(row=>{const tr=el("tr"),td=el("td");row.checks.forEach(c=>td.append(el("div",c.id+": "+(c.objections.length?c.objections.map(s=>s.replaceAll("_"," ")).join("; "):"Compatible"))));if(!row.checks.length)td.append(el("div","No active mandates"));tr.append(el("td",row.id),td);t.append(tr)});wrap.append(t);out.append(wrap);
+ const rv=$("review");rv.replaceChildren();rv.append(el("p","Try a fictional review of the advisory output. This action is local to this browser and does not ratify anything on behalf of a group."));
+ const feedback=el("p","No review entered.","small");feedback.setAttribute("role","status");
+ ["Accept for further human discussion","Reject / revise"].forEach((label,i)=>{const b=el("button",label,i?"secondary":"");b.onclick=()=>{feedback.textContent=i?"Review: rejected. Edit mandates or revisit the alternatives.":"Review: accepted for discussion only. No decision has been made."};rv.append(b)});rv.append(feedback)
+}
+$("run").onclick=run;$("reset").onclick=()=>{mandates=clone(seed.mandates);drawMandates();run()};drawMandates();run();
+</script></body></html>

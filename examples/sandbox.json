@@ -1,0 +1,83 @@
+{
+  "topic": "Fictional community learning space: choose an internal pilot",
+  "options": [
+    {
+      "id": "A",
+      "label": "Weekend reading room",
+      "features": [
+        "reading",
+        "weekend",
+        "in_person"
+      ]
+    },
+    {
+      "id": "B",
+      "label": "Remote skills workshop",
+      "features": [
+        "skills",
+        "remote",
+        "weekday"
+      ]
+    },
+    {
+      "id": "C",
+      "label": "Hybrid reading and skills session",
+      "features": [
+        "reading",
+        "skills",
+        "remote",
+        "weekend"
+      ]
+    }
+  ],
+  "mandates": [
+    {
+      "id": "fictional-1",
+      "active": true,
+      "preferences": {
+        "reading": 3,
+        "weekend": 2
+      },
+      "required": [
+        "weekend"
+      ],
+      "forbidden": [],
+      "authorized_actions": [
+        "propose"
+      ],
+      "final_authority": "human"
+    },
+    {
+      "id": "fictional-2",
+      "active": true,
+      "preferences": {
+        "skills": 3,
+        "remote": 2
+      },
+      "required": [
+        "remote"
+      ],
+      "forbidden": [],
+      "authorized_actions": [
+        "propose"
+      ],
+      "final_authority": "human"
+    },
+    {
+      "id": "fictional-3",
+      "active": true,
+      "preferences": {
+        "in_person": 3,
+        "reading": 1
+      },
+      "required": [
+        "in_person"
+      ],
+      "forbidden": [],
+      "authorized_actions": [
+        "propose"
+      ],
+      "final_authority": "human"
+    }
+  ]
+}
