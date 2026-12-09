@@ -1,0 +1,7 @@
+# Conversational prototype v0.3
+
+The public guided path uses fictional response branches rather than asking users for numerical preferences. The program maps the selected natural-language replies to a proposed mandate and presents the source utterances, inferred priority, flexibility and safeguards for confirmation or withdrawal. No real information is requested; the demo does not infer from arbitrary text, perform psychological profiling, or run a language model.
+
+A hypothetical first ballot is independent of mandate inference. The combination search evaluates every two- or three-component combination from five predefined fictional modules within a 10-unit toy budget. Capability scores use max; feasibility, impact and democratic alignment use min. The cheapest compatible option is shown if one exists, not selected as a decision. The baseline and candidate are passed to the existing bounded engine for inspectable rounds. The scores, modules and cost units are invented and do not constitute a real cost, speed or impact study. Review and correction remain human.
+
+Future work: consent-based conversational elicitation with local language models, traceable draft inferences and questions, participant validation and corrections, grounded deliberation and novel proposals with independent evaluation. Never infer authority, red lines or sensitive attributes without confirmation. The prototype demonstrates the proposed workflow and combinatorial exploration, not the empirical advantages of AI.

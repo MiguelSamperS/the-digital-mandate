@@ -1,0 +1,208 @@
+{
+  "profiles": [
+    {
+      "holder": "fictional-tumaco",
+      "first": [
+        {
+          "say": [
+            "Last time, people in rural communities couldn't join. The meetings were too far away.",
+            "La vez pasada, mucha gente de las veredas no pudo participar. Las reuniones quedaban demasiado lejos."
+          ],
+          "criterion": "community_access",
+          "reason": [
+            "Reach people who cannot travel.",
+            "Llegar a quienes no pueden desplazarse."
+          ]
+        },
+        {
+          "say": [
+            "We hold many meetings, but little changes afterward. I want something people can actually use.",
+            "Hacemos muchas reuniones, pero después cambia poco. Quiero algo que la gente pueda usar."
+          ],
+          "criterion": "impact",
+          "reason": [
+            "Deliver tangible benefits.",
+            "Lograr beneficios concretos."
+          ]
+        },
+        {
+          "say": [
+            "We hear promises but can't tell where the money goes.",
+            "Escuchamos promesas, pero no sabemos en qué se gasta la plata."
+          ],
+          "criterion": "transparency",
+          "reason": [
+            "Make spending visible.",
+            "Hacer visible el gasto."
+          ]
+        }
+      ],
+      "defaultVote": "B"
+    },
+    {
+      "holder": "fictional-cucuta",
+      "first": [
+        {
+          "say": [
+            "People send me contradictory messages all day. We need ways to check them before sharing.",
+            "Todo el día me mandan mensajes contradictorios. Necesitamos comprobarlos antes de compartirlos."
+          ],
+          "criterion": "verification",
+          "reason": [
+            "Verify information before circulation.",
+            "Verificar información antes de difundirla."
+          ]
+        },
+        {
+          "say": [
+            "I can't get reliable information about local public spending.",
+            "No consigo información confiable sobre el gasto público local."
+          ],
+          "criterion": "transparency",
+          "reason": [
+            "Make public spending inspectable.",
+            "Permitir revisar el gasto público."
+          ]
+        },
+        {
+          "say": [
+            "People outside the city rarely get the information they need.",
+            "A quienes viven fuera de la ciudad casi nunca les llega la información que necesitan."
+          ],
+          "criterion": "community_access",
+          "reason": [
+            "Reach underserved communities.",
+            "Llegar a las comunidades menos atendidas."
+          ]
+        }
+      ],
+      "defaultVote": "A"
+    },
+    {
+      "holder": "fictional-bogota",
+      "first": [
+        {
+          "say": [
+            "Community leaders ask for legal help, but few can afford a lawyer.",
+            "Los líderes comunitarios me piden ayuda jurídica, pero pocos pueden pagar un abogado."
+          ],
+          "criterion": "legal_support",
+          "reason": [
+            "Make legal assistance accessible.",
+            "Facilitar el acceso a asistencia jurídica."
+          ]
+        },
+        {
+          "say": [
+            "I want a small project that can actually be implemented with our resources.",
+            "Quiero un proyecto pequeño que de verdad podamos implementar con nuestros recursos."
+          ],
+          "criterion": "feasibility",
+          "reason": [
+            "Keep implementation realistic.",
+            "Mantener la implementación viable."
+          ]
+        },
+        {
+          "say": [
+            "People are affected by decisions without being able to follow them.",
+            "A la gente le afectan decisiones que ni siquiera puede seguir."
+          ],
+          "criterion": "transparency",
+          "reason": [
+            "Make decisions and spending traceable.",
+            "Hacer trazables las decisiones y el gasto."
+          ]
+        }
+      ],
+      "defaultVote": "B"
+    }
+  ],
+  "modules": [
+    {
+      "id": "access",
+      "label": [
+        "Community access hub",
+        "Punto comunitario de acceso"
+      ],
+      "cost": 3,
+      "scores": {
+        "feasibility": 4,
+        "impact": 4,
+        "democratic_alignment": 5,
+        "community_access": 5,
+        "verification": 1,
+        "legal_support": 1,
+        "transparency": 2
+      }
+    },
+    {
+      "id": "verify",
+      "label": [
+        "Verification training",
+        "Formación en verificación"
+      ],
+      "cost": 3,
+      "scores": {
+        "feasibility": 4,
+        "impact": 4,
+        "democratic_alignment": 5,
+        "community_access": 3,
+        "verification": 4,
+        "legal_support": 1,
+        "transparency": 3
+      }
+    },
+    {
+      "id": "legal",
+      "label": [
+        "Legal referral clinic",
+        "Consultorio de orientación jurídica"
+      ],
+      "cost": 4,
+      "scores": {
+        "feasibility": 3,
+        "impact": 5,
+        "democratic_alignment": 5,
+        "community_access": 3,
+        "verification": 1,
+        "legal_support": 5,
+        "transparency": 2
+      }
+    },
+    {
+      "id": "budget",
+      "label": [
+        "Public-budget records",
+        "Registros abiertos de presupuesto"
+      ],
+      "cost": 3,
+      "scores": {
+        "feasibility": 5,
+        "impact": 4,
+        "democratic_alignment": 5,
+        "community_access": 3,
+        "verification": 2,
+        "legal_support": 1,
+        "transparency": 5
+      }
+    },
+    {
+      "id": "full",
+      "label": [
+        "Full-service travelling team",
+        "Equipo itinerante de atención integral"
+      ],
+      "cost": 8,
+      "scores": {
+        "feasibility": 2,
+        "impact": 5,
+        "democratic_alignment": 5,
+        "community_access": 5,
+        "verification": 5,
+        "legal_support": 5,
+        "transparency": 4
+      }
+    }
+  ]
+}
