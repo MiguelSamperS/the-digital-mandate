@@ -1,9 +1,7 @@
-# Deliberation protocol (proposed)
+# Bounded deliberation v0.2
 
-1. Publish the issue, feasible options and rules before collecting mandates.
-2. Let people opt in, validate their mandates or participate directly.
-3. Give each agent equal opportunities to propose and object; constrain rounds and token budgets. Label all generated claims and require source checks for factual claims.
-4. Check structured constraints mechanically, flag semantic ambiguity for human review, and record unresolved objections. Stop when the round limit is reached or there is no new admissible option. Never force consensus.
-5. Return proposals, objections and a trace of authorized actions for participant review. Human ratification is separate from agent activity, with an accessible non-AI path and agreed voting rules.
+A deterministic exercise on fixed, fictional options; not live language-model negotiation. Each active agent takes a turn per round, rotating order. It ranks admissible as-yet-unproposed options by weighted scores; it may propose, log authorized concessions, object to proposed options with a clause reference, refer uncertain scores back to its holder, or abstain. No action outside authorized_actions is emitted. Red lines cannot be waived. A revocation at a round boundary excludes that mandate from subsequent turns. The run stops at the round limit (default 3) or when no new proposal or revocation occurs.
 
-The initial demo checks compatibility of fixed options and illustrates abstention. Actual multi-round negotiation, proposal synthesis, secure voting, audit logs and revocation propagation are not implemented yet. No model output should be treated as a vote or a verified statement of a person's beliefs.
+Every action has a sequential ID, round, holder, action, option, clause pointer, version and reason. The final report recomputes unresolved constraints for every active holder, even if their turn preceded a proposal. Shared compatibility is not agreement. The decision field always remains null. Human review is separate and does not authorize a vote.
+
+Limitations: fixed option catalogue, synthetic scores, no generated compromise options, no proof of real representation fidelity. Revoking a representative does not remove the person's right to participate. Real pilots require separate ethics, privacy and governance review.

@@ -1,83 +1,201 @@
 {
-  "topic": "Fictional community learning space: choose an internal pilot",
+  "issue_id": "pipol-fictional-mission",
+  "as_of": "2027-04-01T12:00:00Z",
+  "synthetic": true,
+  "max_rounds": 3,
+  "participants": [
+    {
+      "holder": "fictional-tumaco",
+      "label": "Community organizer · Tumaco",
+      "label_es": "Organizadora comunitaria · Tumaco"
+    },
+    {
+      "holder": "fictional-cucuta",
+      "label": "Local journalist · Cúcuta",
+      "label_es": "Periodista local · Cúcuta"
+    },
+    {
+      "holder": "fictional-bogota",
+      "label": "Lawyer · Bogotá",
+      "label_es": "Abogada · Bogotá"
+    }
+  ],
   "options": [
     {
       "id": "A",
-      "label": "Weekend reading room",
-      "features": [
-        "reading",
-        "weekend",
-        "in_person"
-      ]
+      "label": "WhatsApp fact-checking circle for a municipal election",
+      "label_es": "Círculo de verificación de información en WhatsApp para una elección municipal",
+      "scores": {
+        "feasibility": 4,
+        "impact": 4,
+        "democratic_alignment": 5,
+        "community_access": 4,
+        "verification": 5,
+        "legal_support": 1,
+        "transparency": 3
+      }
     },
     {
       "id": "B",
-      "label": "Remote skills workshop",
-      "features": [
-        "skills",
-        "remote",
-        "weekday"
-      ]
+      "label": "Free legal clinic for threatened community leaders",
+      "label_es": "Consultorio jurídico gratuito para líderes comunitarios amenazados",
+      "scores": {
+        "feasibility": 3,
+        "impact": 5,
+        "democratic_alignment": 5,
+        "community_access": 5,
+        "verification": 1,
+        "legal_support": 5,
+        "transparency": 2
+      }
     },
     {
       "id": "C",
-      "label": "Hybrid reading and skills session",
-      "features": [
-        "reading",
-        "skills",
-        "remote",
-        "weekend"
-      ]
+      "label": "Open local-budget tracker",
+      "label_es": "Monitor abierto del presupuesto local",
+      "scores": {
+        "feasibility": 5,
+        "impact": 4,
+        "democratic_alignment": 5,
+        "community_access": 3,
+        "verification": 3,
+        "legal_support": 1,
+        "transparency": 5
+      }
     }
   ],
   "mandates": [
     {
-      "id": "fictional-1",
-      "active": true,
-      "preferences": {
-        "reading": 3,
-        "weekend": 2
-      },
-      "required": [
-        "weekend"
-      ],
-      "forbidden": [],
+      "issue_id": "pipol-fictional-mission",
+      "expires_at": "2027-05-31T23:59:59Z",
+      "version": 1,
       "authorized_actions": [
-        "propose"
+        "propose",
+        "object",
+        "concede_within_range",
+        "abstain",
+        "refer_back"
       ],
-      "final_authority": "human"
+      "final_authority": "human",
+      "revoked": false,
+      "holder": "fictional-tumaco",
+      "preferences": [
+        {
+          "criterion": "community_access",
+          "weight": 5,
+          "minimum": 4,
+          "reason": "Reach community members who cannot travel."
+        },
+        {
+          "criterion": "impact",
+          "weight": 4,
+          "minimum": 4,
+          "reason": "Deliver a tangible community benefit."
+        }
+      ],
+      "red_lines": [
+        {
+          "criterion": "democratic_alignment",
+          "minimum": 4,
+          "reason": "Respect democratic principles."
+        }
+      ],
+      "negotiable": [
+        {
+          "criterion": "community_access",
+          "minimum": 3,
+          "reason": "Consider a less accessible option if other benefits are strong."
+        }
+      ],
+      "uncertainty": []
     },
     {
-      "id": "fictional-2",
-      "active": true,
-      "preferences": {
-        "skills": 3,
-        "remote": 2
-      },
-      "required": [
-        "remote"
-      ],
-      "forbidden": [],
+      "issue_id": "pipol-fictional-mission",
+      "expires_at": "2027-05-31T23:59:59Z",
+      "version": 1,
       "authorized_actions": [
-        "propose"
+        "propose",
+        "object",
+        "concede_within_range",
+        "abstain",
+        "refer_back"
       ],
-      "final_authority": "human"
+      "final_authority": "human",
+      "revoked": false,
+      "holder": "fictional-cucuta",
+      "preferences": [
+        {
+          "criterion": "verification",
+          "weight": 5,
+          "minimum": 4,
+          "reason": "Strengthen the ability to verify information."
+        },
+        {
+          "criterion": "transparency",
+          "weight": 3,
+          "minimum": 3,
+          "reason": "Make public information easier to inspect."
+        }
+      ],
+      "red_lines": [
+        {
+          "criterion": "democratic_alignment",
+          "minimum": 4,
+          "reason": "No deceptive activity."
+        }
+      ],
+      "negotiable": [
+        {
+          "criterion": "verification",
+          "minimum": 3,
+          "reason": "Consider a transparency project as an alternative."
+        }
+      ],
+      "uncertainty": []
     },
     {
-      "id": "fictional-3",
-      "active": true,
-      "preferences": {
-        "in_person": 3,
-        "reading": 1
-      },
-      "required": [
-        "in_person"
-      ],
-      "forbidden": [],
+      "issue_id": "pipol-fictional-mission",
+      "expires_at": "2027-05-31T23:59:59Z",
+      "version": 1,
       "authorized_actions": [
-        "propose"
+        "propose",
+        "object",
+        "concede_within_range",
+        "abstain",
+        "refer_back"
       ],
-      "final_authority": "human"
+      "final_authority": "human",
+      "revoked": false,
+      "holder": "fictional-bogota",
+      "preferences": [
+        {
+          "criterion": "legal_support",
+          "weight": 5,
+          "minimum": 4,
+          "reason": "Prioritize access to legal assistance."
+        },
+        {
+          "criterion": "impact",
+          "weight": 4,
+          "minimum": 4,
+          "reason": "A practical benefit matters."
+        }
+      ],
+      "red_lines": [
+        {
+          "criterion": "democratic_alignment",
+          "minimum": 4,
+          "reason": "Respect rights and democratic principles."
+        }
+      ],
+      "negotiable": [],
+      "uncertainty": [
+        {
+          "criterion": "verification",
+          "at_or_above": 5,
+          "reason": "Consult me before a project specifically about fact-checking."
+        }
+      ]
     }
   ]
 }
