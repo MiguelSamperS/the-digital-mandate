@@ -1,0 +1,3 @@
+# Code of conduct
+
+Treat contributors with dignity and respect. Welcome disagreement and evidence-based critique. Harassment, threats, discrimination, doxxing, and disclosure of private participant information are unacceptable. Do not pressure anyone to disclose preferences or consent to AI representation. Report public conduct concerns through repository issues without including sensitive details; sensitive concerns should use a private channel agreed with the maintainer. Maintainers may remove harmful content and restrict participation. This is a project-level policy; a confidential reporting process must be established before any real participant pilot.

@@ -1,8 +1,9 @@
-# Proposed 12-month roadmap
+# Roadmap (tentative, subject to PIPOL calendar and approvals)
 
-- Q1: community co-design, technical feasibility review, reusable open-source components, mandate and evaluation specifications.
-- Q2: working bounded agent prototype, contribution traceability, review interfaces, synthetic tests and privacy/security review.
-- Q3: small thematic sandbox experiments with different participants, shared benchmarks and human ratification, conditional on resources and approvals.
-- Q4: refine and document code and protocols, publish findings and seek independent reproduction by another civic organization.
+- January–May 2027: planned first PIPOL cycle, human-only deliberation baseline.
+- Q1, June–August 2027: participant co-design, mandate specification, ethics and privacy review.
+- Q2, September–November 2027: first bounded agent pilot in the Missions of the second cycle, with findings proposed for MozFest.
+- Q3, December 2027–February 2028: compare the three methods with common tasks and different thematic cohorts.
+- Q4, March–May 2028: release code, protocols and findings; seek replication by another civic organization.
 
-The proposed project is concept-stage. The scope, technical partner, funding and PIPOL schedule remain subject to validation. This repository scaffold does not demonstrate a completed multi-agent system.
+No pilot, funding, technical partner, replication or event presentation is confirmed. Before any real research: validate consent, security, accessibility, local model performance, recruitment, costs and governance.
