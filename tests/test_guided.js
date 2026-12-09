@@ -1,0 +1,12 @@
+const assert=require("node:assert/strict"),fs=require("node:fs");
+const {inferGuided,exploreGuided}=require("../guided.js"),{assessment,mandateErrors,deliberate}=require("../engine.js");
+const seed=require("../examples/sandbox.json"),schema=require("../schema/mandate.schema.json"),{profiles,modules}=require("../examples/guided.json");
+const d=structuredClone(seed);d.mandates=d.mandates.map((m,i)=>inferGuided(m,profiles[i],[0,0,0]));
+for(const m of d.mandates)assert.deepEqual(mandateErrors(m,schema,d),[]);
+const result=exploreGuided(d,modules,assessment);
+assert.ok(result.candidate);assert.equal(result.decision,null);assert.ok(result.originals.every(o=>o.compatible<3));assert.ok(result.candidate.cost<=10);
+const run=deliberate({...d,options:[...d.options,result.candidate]},schema);assert.equal(run.decision,null);assert.ok(run.shared.includes("D"));
+assert.equal(exploreGuided(d,modules,assessment,0).candidate,null);
+const changed=inferGuided(seed.mandates[0],profiles[0],[2,1,1]);assert.equal(changed.preferences[0].criterion,"transparency");assert.equal(changed.negotiable.length,0);assert.ok(changed.uncertainty.length);
+for(let i=0;i<3;i++)for(let a=0;a<3;a++)for(let b=0;b<2;b++)for(let c=0;c<2;c++)assert.deepEqual(mandateErrors(inferGuided(seed.mandates[i],profiles[i],[a,b,c]),schema,seed),[]);
+const html=fs.readFileSync("index.html","utf8");const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];new Function(script);assert.ok(script.includes(fs.readFileSync("guided.js","utf8")));console.log("Guided example, changed answers, budget limit, 36 mandate variants and embedded script syntax passed.");
